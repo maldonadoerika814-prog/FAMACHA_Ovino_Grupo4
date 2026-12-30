@@ -34,12 +34,12 @@ void main(){
   float aa = 1.1/uDpr;
   float dentro = 1.-smoothstep(-aa, aa, d);
 
-  // sombra azul difusa por fuera
+  // sombra café difusa por fuera
   float ds = sdBox(c-vec2(3.,8.), uBox*.5-1., uRad);
   float som = .34*(1.-smoothstep(-6., 17., ds)) ;
   float ds2 = sdBox(c-vec2(1.,2.), uBox*.5, uRad);
   som = max(som, .30*(1.-smoothstep(-1., 4., ds2)));
-  vec3 colS = vec3(.05,.27,.45);
+  vec3 colS = vec3(.16,.08,.03);
 
   // refracción
   vec2 lento = vec2(sin(p.y*.055+uT*1.1)+.6*sin(p.x*.03+uT*.8), cos(p.x*.05-uT*.9)+.6*sin(p.y*.04-uT*1.2))*1.25;
@@ -52,24 +52,24 @@ void main(){
   float az = fract(sin(dot(id,vec2(12.9898,78.233)))*43758.5453);
   vec3 col = mix(uPiso, uClaro, .22+.20*az);
   col = mix(col, uHondo, .30*smoothstep(-.2,1.2,suv.y)+.10*sin(q.x*.02+uT*.5));
-  col = mix(col, vec3(.86,.97,1.), linea*.62);
+  col = mix(col, vec3(.80,.60,.42), linea*.34);
   // cáusticas en dos capas
   vec2 qc = q + g*22.;
   float k = caust(qc/205., uT*.5) + .45*caust(qc/131.+.37, uT*.38+4.);
   float k2 = caust(qc/300.+.13, uT*.33+9.);
-  col += vec3(.60,.86,.93)*(min(k,1.)*.50 + smoothstep(.0,.9,k2)*.20);
+  col += vec3(.62,.42,.25)*(min(k,1.)*.26 + smoothstep(.0,.9,k2)*.10);
   // luz sobre la ola
   float luz = dot(normalize(vec3(-g*1.9,1.)), normalize(vec3(-.45,-.62,.72)));
   float dl = luz-.72;
-  col += (dl > 0. ? dl*1.9 : max(dl,-.42)*.62)*vec3(.62,.76,.80);
-  col += vec3(.75,.95,1.)*smoothstep(.10,.55,length(g))*.26;
+  col += (dl > 0. ? dl*1.9 : max(dl,-.42)*.62)*vec3(.62,.46,.32);
+  col += vec3(.90,.68,.46)*smoothstep(.10,.55,length(g))*.20;
   vec3 r = reflect(vec3(0.,0.,-1.), normalize(vec3(-(g*2.4+lento*.05),1.)));
   col += pow(max(dot(r, normalize(vec3(-.35,-.55,.76))),0.), 46.)*.8;
   // canto de la piscina: línea oscura, sombra interior arriba, brillo abajo
   col = mix(col, uHondo*.62, (1.-smoothstep(0.,2.6,-d))*.72);
   col = mix(col, uHondo*.8, (1.-smoothstep(0.,11.,-d))*.30*smoothstep(.75,.0,suv.y));
   float br = smoothstep(7.,3.4,-d)*smoothstep(1.6,3.2,-d);
-  col += br*vec3(.55,.75,.8)*.55*smoothstep(.35,1.,suv.y);
+  col += br*vec3(.80,.58,.38)*.45*smoothstep(.35,1.,suv.y);
   col *= 1.-uPress*.07;
   float al = dentro + som*(1.-dentro);
   vec3 rgb = mix(colS*som, clamp(col,0.,1.), dentro);
@@ -99,17 +99,16 @@ void main(){
   }
 
   const TONOS = {
-    agua:  { hondo:[.07,.46,.72], claro:[.43,.83,.96], piso:[.24,.70,.91] },
-    menta: { hondo:[.03,.47,.44], claro:[.52,.93,.84], piso:[.24,.79,.70] },
-    coral: { hondo:[.72,.24,.20], claro:[1.,.76,.66], piso:[.98,.56,.47] },
-    sol:   { hondo:[.78,.46,.04], claro:[1.,.90,.52], piso:[.99,.77,.25] }
+    agua:  { hondo:[.20,.10,.05], claro:[.47,.28,.16], piso:[.37,.21,.11] },
+    menta: { hondo:[.25,.15,.09], claro:[.49,.34,.23], piso:[.41,.27,.17] },
+    coral: { hondo:[.30,.10,.05], claro:[.55,.27,.17], piso:[.46,.20,.11] },
+    sol:   { hondo:[.33,.16,.04], claro:[.60,.34,.12], piso:[.51,.27,.08] }
   };
 
   /* Juguetes de la referencia, dibujados en SVG propio */
   const JUG = {
-    aro:`<svg viewBox="0 0 64 64"><defs><radialGradient id="ga" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef3f5"/><stop offset="1" stop-color="#b9c7ce"/></radialGradient></defs><g fill="none" stroke-width="15"><circle cx="32" cy="32" r="21" stroke="url(#ga)"/><circle cx="32" cy="32" r="21" stroke="#f0583c" stroke-dasharray="16.5 16.5" stroke-dashoffset="8"/><circle cx="32" cy="32" r="21" stroke="#fff" stroke-opacity=".38" stroke-width="3.4" stroke-dasharray="40 92" stroke-dashoffset="-66" transform="translate(-1.5 -2)"/><circle cx="32" cy="32" r="28" stroke="#8f2a18" stroke-opacity=".25" stroke-width="1.4"/><circle cx="32" cy="32" r="13.8" stroke="#5a3a3a" stroke-opacity=".28" stroke-width="1.6"/></g></svg>`,
-    pato:`<svg viewBox="0 0 72 64"><defs><radialGradient id="gp" cx=".4" cy=".28" r=".85"><stop offset="0" stop-color="#ffe465"/><stop offset=".6" stop-color="#ffc21c"/><stop offset="1" stop-color="#e08a00"/></radialGradient></defs><path d="M14 40c0-13 14-19 27-17 9 1 14-3 19-9 5 8 6 20-1 30-6 9-17 13-28 12C21 55 14 49 14 40z" fill="url(#gp)"/><path d="M34 34c7-3 16-2 20 2-3 8-12 12-20 10-5-1-5-9 0-12z" fill="#f2a500" opacity=".55"/><circle cx="21" cy="25" r="14.5" fill="url(#gp)"/><path d="M8 26c-5 0-8 3-7 5 2 4 9 5 14 2 1-4-2-7-7-7z" fill="#ff7a1a"/><path d="M2 31c4 1 8 1 12 0" stroke="#b84a00" stroke-width="1.3" fill="none"/><circle cx="17" cy="21" r="2.9" fill="#1b1206"/><circle cx="16" cy="20" r="1" fill="#fff"/><ellipse cx="24" cy="15" rx="6" ry="3" fill="#fff" opacity=".5" transform="rotate(18 24 15)"/></svg>`,
-    pelota:`<svg viewBox="0 0 64 64"><defs><radialGradient id="gb" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b2b45" stop-opacity=".42"/></radialGradient></defs><circle cx="32" cy="32" r="27" fill="#fff"/><path d="M38 38 14 20A27 27 0 0 1 39 6z" fill="#2b7be4"/><path d="M38 38 6.500 40A27 27 0 0 0 27 58.500z" fill="#f6c21c"/><path d="M38 38 58 25A27 27 0 0 1 46 55z" fill="#f0583c"/><circle cx="38" cy="38" r="4.500" fill="#f4f7f8"/><circle cx="32" cy="32" r="27" fill="url(#gb)"/></svg>`,
+    vaca:`<svg viewBox="0 0 72 64"><g class="v-oi"><path d="M17 25C8 17 2 20 1 25c3 6 10 7 17 5z" fill="#3a2a24"/><path d="M14 25c-5-3-8-3-10-1 3 3 7 4 11 3z" fill="#f2a7a0"/></g><g class="v-od"><path d="M55 25c9-8 15-5 16 0-3 6-10 7-17 5z" fill="#3a2a24"/><path d="M58 25c5-3 8-3 10-1-3 3-7 4-11 3z" fill="#f2a7a0"/></g><path d="M22 14C16 12 15 6 17 2c2 5 6 6 11 8zM50 14c6-2 7-8 5-12-2 5-6 6-11 8z" fill="#f0dcae" stroke="#b9975a" stroke-width="1"/><path d="M36 7c14 0 20 8 19 20-1 10-4 16-6 22H23c-2-6-5-12-6-22C16 15 22 7 36 7z" fill="#fffaf2"/><path d="M36 7c14 0 20 8 19 20-.6 6-2 11-3.500 15C42 40 39 30 41 22c1-6-1-11-5-15z" fill="#3a2a24"/><path d="M30 8c3-3 9-3 12 0-1 4-3 6-6 8-3-2-5-4-6-8z" fill="#3a2a24"/><g class="v-ojos"><ellipse cx="27" cy="27" rx="3.600" ry="4.600" fill="#231612"/><circle cx="28.300" cy="25.300" r="1.400" fill="#fff"/><ellipse cx="46" cy="27" rx="4.600" ry="5.600" fill="#fff"/><ellipse cx="46" cy="27" rx="3.600" ry="4.600" fill="#231612"/><circle cx="47.300" cy="25.300" r="1.400" fill="#fff"/></g><g class="v-boca"><path d="M52 53c5-1 9-5 13-4M52 55c5 1 9 0 12 3" stroke="#6fbf4b" stroke-width="2.600" stroke-linecap="round" fill="none"/><ellipse cx="36" cy="49" rx="18.500" ry="12.500" fill="#f4b3aa"/><ellipse cx="36" cy="46" rx="15" ry="7" fill="#fbcac2"/><ellipse cx="29" cy="46" rx="2.500" ry="3.300" fill="#a85c55"/><ellipse cx="43" cy="46" rx="2.500" ry="3.300" fill="#a85c55"/><path d="M27 54c5 4 13 4 18 0" stroke="#a85c55" stroke-width="2" stroke-linecap="round" fill="none"/></g></svg>`,
+    pasto:`<svg viewBox="0 0 64 64"><g class="p-a"><path d="M20 60C18 42 12 30 3 24c13 1 22 15 24 36z" fill="#3f8f35"/><path d="M44 60c1-18 7-29 17-34-7 9-9 20-10 34z" fill="#3f8f35"/></g><g class="p-b"><path d="M25 60C24 36 20 18 12 8c14 8 21 28 21 52z" fill="#5fb546"/><path d="M36 60c0-22 5-39 16-50-5 14-7 30-8 50z" fill="#5fb546"/></g><g class="p-c"><path d="M28 60c-1-24 1-42 7-56 3 16 4 36 2 56z" fill="#8ad65f"/><path d="M14 60c0-10-3-18-8-23 9 3 14 12 15 23zM46 60c1-9 4-16 11-20-4 6-5 12-5 20z" fill="#8ad65f"/></g><path d="M8 60c8-4 40-4 48 0-6 4-42 4-48 0z" fill="#2f7029"/></svg>`,
     sombrero:`<svg viewBox="0 0 72 60"><ellipse cx="36" cy="34" rx="33" ry="19" fill="#d9a64a"/><ellipse cx="36" cy="32" rx="33" ry="18" fill="#efc673"/><g fill="none" stroke="#c78f35" stroke-width="1.300" opacity=".7"><ellipse cx="36" cy="32" rx="28" ry="15"/><ellipse cx="36" cy="32" rx="23.500" ry="12.400"/></g><path d="M19 30c0-13 7-21 17-21s17 8 17 21c-4 6-30 6-34 0z" fill="#f3d088"/><path d="M19 27c5 5 29 5 34 0v5c-5 6-29 6-34 0z" fill="#1f7a46"/><path d="M26 14c4-3 9-4 13-3" stroke="#fff" stroke-opacity=".7" stroke-width="2.600" stroke-linecap="round" fill="none"/></svg>`
   };
 
@@ -219,7 +218,7 @@ void main(){
         cx.save(); cx.scale(dpr, dpr); cx.translate(PAD, PAD);
         this.gotas = this.gotas.filter(q => (q.t += dt) < q.T);
         this.gotas.forEach(q => { q.vy += 520*dt; q.x += q.vx*dt; q.y += q.vy*dt; const u = 1-q.t/q.T;
-          cx.globalAlpha = Math.min(1, u*1.8); cx.fillStyle = "#7fd6f4"; cx.beginPath(); cx.arc(q.x, q.y, q.r*(.5+u*.5), 0, 7); cx.fill();
+          cx.globalAlpha = Math.min(1, u*1.8); cx.fillStyle = "#8a5a35"; cx.beginPath(); cx.arc(q.x, q.y, q.r*(.5+u*.5), 0, 7); cx.fill();
           cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(q.x-q.r*.3, q.y-q.r*.3, q.r*.35, 0, 7); cx.fill(); });
         cx.restore();
       }

@@ -1,0 +1,63 @@
+/* Toda la tipografía útil crece con --esc. */
+.pz-medidor{min-width:0;width:100%;padding:.7rem .55rem .85rem;border:1px solid #d9dace;border-radius:23px;background:linear-gradient(155deg,#fffefa,#fff 62%,#faf6eb);box-shadow:0 6px 15px #593a2010,inset 0 1px #fff;text-align:center;color:var(--tinta,#0c2e25);font-family:var(--texto,system-ui)}
+.pz-titulo{font:700 .94rem/1.2 var(--titulo,system-ui);overflow-wrap:anywhere}
+.pz-dial{display:block;width:100%;height:auto;margin:.35rem auto 0;overflow:visible}
+.pz-arco-base,.pz-tramo,.pz-franja-reposo{fill:none;stroke-width:14}
+.pz-arco-base{stroke-linecap:round}
+.pz-franja-reposo{stroke:#92a989}
+.pz-marca{fill:none;stroke:#6b553d;stroke-width:1.7}
+.pz-tramo-0{--pz-tono:#c7b76c;stroke:#c7b76c}.pz-tramo-1{--pz-tono:#e7a153;stroke:#e7a153}.pz-tramo-2{--pz-tono:#ce753f;stroke:#ce753f}.pz-tramo-3{--pz-tono:#9a472e;stroke:#9a472e}
+.pz-brillo-arco{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:2;transform:translateY(-4px);pointer-events:none}
+.pz-aguja{transform-origin:100px 102px;transition:transform .64s cubic-bezier(.22,1.25,.42,1)}
+.pz-eje{fill:#705037;stroke:#f8ecd5;stroke-width:2}.pz-eje-luz{fill:#e9d3ad}
+.pz-limites{display:flex;justify-content:space-between;margin:.1rem .24rem 0;color:var(--tenue,#3f5d53);font-size:.74rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.pz-reposo{margin:.3rem 0 0;color:#405b3d;font-size:.76rem;line-height:1.3}
+.pz-lectura{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;column-gap:.25rem;margin:.3rem 0 .15rem;line-height:1.1}
+.pz-numero{min-width:0;font:800 2rem/1.12 var(--titulo,system-ui);letter-spacing:-.04em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pz-unidad{font-size:.76rem;font-weight:600;color:var(--tenue,#3f5d53)}
+.pz-nota{font-size:.78rem;line-height:1.4;color:var(--tenue,#3f5d53);overflow-wrap:anywhere}
+.pz-leyenda{display:grid;gap:.24rem;margin:.65rem 0 0;padding-top:.5rem;border-top:1px solid #e2ddcf;text-align:left;font-size:.68rem;line-height:1.3;color:var(--tenue,#3f5d53)}
+.pz-leyenda>span{display:block;position:relative;padding-left:.65rem;overflow-wrap:anywhere}
+.pz-leyenda i{position:absolute;left:0;top:.24em;width:.35rem;height:.6rem;border-radius:3px;background:var(--pz-tono)}
+.pz-leyenda b{font-weight:600;display:inline-block}
+.pz-medidor[data-tipo=corazon] .pz-zonas-calor,.pz-medidor[data-tipo=corazon] .pz-leyenda,.pz-medidor[data-tipo=calor] .pz-zona-pulso,.pz-medidor[data-tipo=calor] .pz-reposo{display:none}
+.pz-vacio .pz-aguja{opacity:0}.pz-vacio .pz-eje{fill:#99948b}.pz-vacio .pz-numero{font-size:1.1rem;letter-spacing:0;font-weight:700}
+.pz-carita{display:inline-block;vertical-align:middle;flex:none;filter:drop-shadow(0 2px 1px #60341917)}
+.pz-insignia{display:inline-flex;flex-direction:column;align-items:center;gap:.2rem;vertical-align:top;max-width:12rem;min-width:0;text-align:center;font-family:var(--texto,system-ui);line-height:1.3;color:var(--tinta,#0c2e25)}
+.pz-tag{display:block;width:112px;max-width:100%;height:auto;overflow:visible;transform-origin:50% 28%}
+.pz-gris .pz-tag{filter:grayscale(1)}
+.pz-nombre-insignia{font:700 .87rem/1.28 var(--titulo,system-ui);overflow-wrap:anywhere}
+.pz-estado-insignia{font-size:.7rem;line-height:1.35;color:var(--tenue,#3f5d53);overflow-wrap:anywhere}
+.pz-oro .pz-estado-insignia{color:#775311;font-weight:700}
+.pz-destellos,.pz-rayos{opacity:0}.pz-oro .pz-destellos{opacity:1}
+.pz-mini{width:34px;height:34px;max-width:none;display:inline-flex;justify-content:center}.pz-mini .pz-tag{width:34px;height:34px;max-width:none}
+.pz-nueva:not(.pz-gris) .pz-tag{animation:pz-ganar .85s cubic-bezier(.22,.7,.35,1) both}
+.pz-nueva:not(.pz-gris) .pz-rayos{transform-origin:64px 72px;animation:pz-rayos .95s ease-out both}
+@keyframes pz-ganar{0%{filter:grayscale(1);transform:scale(.83) rotate(-12deg)}40%{filter:grayscale(.6);transform:scale(1.09) rotate(7deg)}72%{filter:grayscale(0);transform:scale(.98) rotate(-3deg)}100%{filter:grayscale(0);transform:scale(1) rotate(0)}}
+@keyframes pz-rayos{0%,20%{opacity:0;transform:scale(.75)}45%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.pz-confeti{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden;border-radius:inherit;contain:paint}
+.pz-confeti i{position:absolute;top:-12px;display:block;width:6px;height:11px;opacity:0;animation:pz-caer 1.1s ease-out both}
+@keyframes pz-caer{0%{opacity:0;transform:translate(0,0) rotate(0)}10%,65%{opacity:1}100%{opacity:0;transform:translate(var(--pz-dx),var(--pz-caida)) rotate(var(--pz-giro))}}
+.pz-deslizar{--pz-p:0;display:block;width:100%;min-width:0;color:var(--tinta,#0c2e25);font-family:var(--texto,system-ui);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:20px}
+.pz-decision{display:block;margin:0 0 .55rem;font:700 1rem/1.35 var(--titulo,system-ui);overflow-wrap:anywhere}
+.pz-pista{position:relative;isolation:isolate;min-height:72px;overflow:hidden;border-radius:36px;background:linear-gradient(165deg,#845535,#57331e);box-shadow:inset 0 2px 3px #321b1345,inset 0 -1px #bd986830,0 5px 12px #59321d20}
+.pz-instruccion{position:relative;z-index:1;display:block;min-height:72px;padding:17px 18px 17px 77px;align-content:center;text-align:center;font:700 .86rem/1.3 var(--titulo,system-ui);color:#fff2da;overflow-wrap:anywhere;pointer-events:none}
+.pz-instruccion-tinta{position:absolute;inset:0;color:#51321f;clip-path:inset(0 max(0px,calc(100% - 64px - (100% - 72px)*var(--pz-p))) 0 0);transition:clip-path .5s cubic-bezier(.22,1.16,.4,1)}
+.pz-recorrido{position:absolute;left:8px;right:64px;top:8px;bottom:8px;pointer-events:none}
+.pz-avance{position:absolute;z-index:0;left:0;top:0;bottom:0;width:calc(56px + 100%*var(--pz-p));border-radius:999px;background:linear-gradient(#fff3d7,#ecd7ad);box-shadow:inset 0 1px 2px #fff9;transition:width .5s cubic-bezier(.22,1.16,.4,1)}
+.pz-manija{position:absolute;z-index:3;left:calc(100%*var(--pz-p));top:50%;margin-top:-28px;display:grid;place-items:center;width:56px;height:56px;border:2px solid #fff2d0;border-radius:50%;background:linear-gradient(145deg,#fff9e8,#e8c891);color:#58351e;box-shadow:0 3px 6px #331b1545,inset 0 1px #fff;pointer-events:auto;transition:left .5s cubic-bezier(.22,1.16,.4,1)}
+.pz-manija svg{width:28px;height:28px;display:block;pointer-events:none}
+.pz-arrastrando{cursor:grabbing}.pz-arrastrando .pz-manija,.pz-arrastrando .pz-avance,.pz-arrastrando .pz-instruccion-tinta{transition:none}
+.pz-confirmado{cursor:default}.pz-confirmado .pz-instruccion{padding-left:18px;padding-right:77px}
+.pz-deslizar:focus-visible,.pz-confirmar:focus-visible{outline:3px solid var(--azul,#0f6fa3);outline-offset:5px}
+.pz-confirmar{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body.contraste .pz-medidor{background:#000;color:#fff;border:2px solid #fff;box-shadow:none}
+body.contraste .pz-nota,body.contraste .pz-unidad,body.contraste .pz-limites,body.contraste .pz-leyenda,body.contraste .pz-insignia,body.contraste .pz-estado-insignia,body.contraste .pz-decision{color:#fff}
+body.contraste .pz-reposo{color:#ffe600}body.contraste .pz-leyenda{border-color:#fff}
+body.contraste .pz-arco-base{stroke:#666}body.contraste .pz-franja-reposo{stroke:#ffe600}body.contraste .pz-marca{stroke:#fff}body.contraste .pz-eje{fill:#ffe600;stroke:#fff}
+body.contraste .pz-aguja path:first-child{fill:#ffe600}body.contraste .pz-aguja path:last-child{stroke:#000}body.contraste .pz-brillo-arco{display:none}
+body.contraste .pz-tramo-0{stroke:#fff;--pz-tono:#fff}body.contraste .pz-tramo-1{stroke:#ffe600;--pz-tono:#ffe600}body.contraste .pz-tramo-2{stroke:#ffb82f;--pz-tono:#ffb82f}body.contraste .pz-tramo-3{stroke:#ff7a4a;--pz-tono:#ff7a4a}
+body.contraste .pz-pista{background:#000;border:2px solid #ffe600;box-shadow:none}body.contraste .pz-avance{background:#ffe600}body.contraste .pz-instruccion{color:#fff}body.contraste .pz-instruccion-tinta{color:#000}body.contraste .pz-manija{background:#ffe600;color:#000;border-color:#fff;box-shadow:none}
+body.contraste .pz-tag{filter:drop-shadow(0 0 1px #fff)}body.contraste .pz-gris .pz-tag{filter:grayscale(1) drop-shadow(0 0 1px #fff)}
+body.contraste .pz-deslizar:focus-visible,body.contraste .pz-confirmar:focus-visible{outline-color:#ffe600}
+@media(prefers-reduced-motion:reduce){.pz-medidor *,.pz-insignia *,.pz-deslizar *,.pz-carita,.pz-confirmar{animation:none!important;transition:none!important}.pz-confeti{display:none}}
